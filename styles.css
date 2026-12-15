@@ -339,3 +339,9 @@ a:hover .arr,button:hover .arr{transform:translate(3px,-3px) rotate(0deg)}
 .about__visual .blob{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .hero__name .line{padding-left:.16em;margin-left:-.16em;padding-top:.06em;margin-top:-.06em}
 @media (max-width:640px){.chip-2{top:auto;bottom:24%;right:-2%}.chip-1{top:4%}}
+@media (min-width:1500px){
+  .hero .wrap{max-width:1560px}
+  .hero__visual{max-width:min(780px,46vw)}
+  .hero__name{font-size:clamp(8rem,6.4vw,10rem)}
+  .hero__role{font-size:1.9rem}
+}

@@ -11,6 +11,8 @@
   function setAccent(btn, save = true) {
     root.style.setProperty('--accent', btn.dataset.accent);
     root.style.setProperty('--soft', btn.dataset.soft);
+    root.style.setProperty('--accent-2', btn.dataset.accent2);
+    window.__accent = btn.dataset.accent; window.__accent2 = btn.dataset.accent2;
     $$('.swatch').forEach(s => s.classList.toggle('is-active', s === btn));
     $('meta[name="theme-color"]').setAttribute('content', btn.dataset.soft);
     if (save) { try { localStorage.setItem('amal-accent', btn.dataset.accent); } catch (e) {} }
@@ -54,6 +56,64 @@
     $$('.hero__visual,.about__visual').forEach(el => io.observe(el));
     (function loop() { if (blobsVisible && !document.hidden) { blobT += .012; drawBlobs(); } requestAnimationFrame(loop); })();
   }
+
+  /* ---------- Hero: 3D tool orbit (depth-sorted around the portrait) ---------- */
+  const orbs = $$('.orb'), heroVis = $('.hero__visual');
+  let orbA = 0, orbSpeed = .0045, orbBoost = 0;
+  function placeOrbs() {
+    const w = heroVis.clientWidth, rx = w * (innerWidth < 640 ? .4 : .5), ry = w * .125;
+    orbs.forEach((o, i) => {
+      const a = orbA + i * (Math.PI * 2 / orbs.length);
+      const x = Math.cos(a) * rx, y = Math.sin(a) * ry, d = (Math.sin(a) + 1) / 2; // d: 0 back → 1 front
+      const s = .72 + d * .38;
+      o.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`;
+      o.style.opacity = (.45 + d * .55).toFixed(2);
+      o.style.zIndex = d > .5 ? 7 : 1;
+      o.parentElement.style.zIndex = 'auto';
+      o.style.filter = d < .35 ? `blur(${((.35 - d) * 4).toFixed(1)}px)` : 'none';
+    });
+  }
+  $('.orbit').style.zIndex = 'auto';
+  orbs.forEach(o => { o.style.position = 'absolute'; heroVis.appendChild(o); });
+  placeOrbs();
+  if (!reduce) (function spinOrbs() {
+    if (blobsVisible && !document.hidden) { orbBoost *= .94; orbA += orbSpeed + orbBoost; placeOrbs(); }
+    requestAnimationFrame(spinOrbs);
+  })();
+  heroVis.addEventListener('pointerenter', () => { orbBoost = .03; });
+
+  /* ---------- Hero: Zdog pseudo-3D shapes ---------- */
+  window.__accent = getComputedStyle(root).getPropertyValue('--accent').trim() || '#FFB53D';
+  if (window.Zdog) {
+    const cvs = $('.zdog');
+    const scene = new Zdog.Illustration({ element: cvs, resize: true, onResize(w) { this.zoom = w / 600; } });
+    const tilt = new Zdog.Anchor({ addTo: scene });
+    const ink = '#111111';
+    const torus = new Zdog.Ellipse({ addTo: tilt, diameter: 64, stroke: 16, color: window.__accent, translate: { x: -215, y: -150, z: 40 } });
+    const cone = new Zdog.Cone({ addTo: tilt, diameter: 54, length: 62, stroke: false, color: ink, backface: '#333', translate: { x: 225, y: 170, z: -20 }, rotate: { x: -Zdog.TAU / 4 } });
+    const cube = new Zdog.Box({ addTo: tilt, width: 46, height: 46, depth: 46, stroke: false, color: '#fff', leftFace: '#f3e1d4', rightFace: '#e8cbb8', topFace: '#ffffff', bottomFace: '#d9b9a3', translate: { x: 235, y: -195, z: -30 } });
+    const ball = new Zdog.Shape({ addTo: tilt, stroke: 38, color: window.__accent, translate: { x: -240, y: 150, z: 60 } });
+    const dots = [[-120, -250, 10, 10], [150, -255, 20, 8], [-265, 20, -40, 9], [265, 40, 30, 7]].map(([x, y, z, s]) => new Zdog.Shape({ addTo: tilt, stroke: s, color: ink, translate: { x, y, z } }));
+    const hemi = new Zdog.Hemisphere({ addTo: tilt, diameter: 40, stroke: false, color: '#ffb4c8', backface: ink, translate: { x: -40, y: -275, z: 0 } });
+    let tx = 0, ty = 0, rx = 0, ry = 0, t = 0;
+    heroVis.closest('.hero').addEventListener('pointermove', e => { tx = (e.clientY / innerHeight - .5) * .5; ty = (e.clientX / innerWidth - .5) * .7; });
+    (function anim() {
+      if (blobsVisible && !document.hidden) {
+        t += .016; rx += (tx - rx) * .05; ry += (ty - ry) * .05;
+        tilt.rotate.x = rx; tilt.rotate.y = ry;
+        torus.rotate.x = t * .9; torus.rotate.y = t * .6;
+        cone.rotate.z = t * .8; cube.rotate.x = t * .5; cube.rotate.y = t * .7; hemi.rotate.y = t; hemi.rotate.x = Math.sin(t) * .6;
+        torus.translate.y = -150 + Math.sin(t * 1.3) * 12; ball.translate.y = 150 + Math.cos(t * 1.1) * 14; cube.translate.y = -195 + Math.sin(t * .9 + 1) * 10;
+        torus.color = ball.color = window.__accent;
+        scene.updateRenderGraph();
+      }
+      if (!reduce) requestAnimationFrame(anim);
+    })();
+  }
+
+  /* ---------- Hero: cursor spotlight ---------- */
+  const heroEl = $('.hero');
+  heroEl.addEventListener('pointermove', e => { const r = heroEl.getBoundingClientRect(); heroEl.style.setProperty('--mx', (e.clientX - r.left) + 'px'); heroEl.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
 
   /* ---------- Live local clock (Kerala) ---------- */
   const clock = $('#clock');
@@ -159,8 +219,9 @@
       const hv = $('.hero__visual');
       $('.hero').addEventListener('mousemove', e => {
         const dx = e.clientX / innerWidth - .5, dy = e.clientY / innerHeight - .5;
-        gsap.to('.hero__photo', { x: dx * 18, y: dy * 10, duration: 1, ease: 'power3.out' });
-        gsap.to('.hero__visual .blob', { x: dx * -26, y: dy * -18, rotate: dx * 6, duration: 1.2, ease: 'power3.out' });
+        gsap.to('.photo', { x: dx * 16, y: dy * 8, duration: 1, ease: 'power3.out' });
+        gsap.to('.hero__visual .blob', { x: dx * -22, y: dy * -14, duration: 1.2, ease: 'power3.out' });
+        gsap.to('.hv-ring--1', { x: dx * -36, y: dy * -24, duration: 1.4, ease: 'power3.out' });
         gsap.to('.hero__visual .script', { x: dx * 34, y: dy * 16, duration: 1.2, ease: 'power3.out' });
         gsap.to('.float-chip', { x: dx * 40, y: dy * 26, duration: 1.4, ease: 'power3.out' });
       });
@@ -213,7 +274,11 @@
     tl.from('.hero__name .word', { yPercent: 110, duration: 1.3, stagger: .12 })
       .from('.hero .reveal-up', { y: 24, opacity: 0, duration: 1, stagger: .07 }, '-=1')
       .from('.hero__visual .blob', { scale: 0, transformOrigin: '50% 50%', duration: 1.4, ease: 'elastic.out(1,.6)' }, '-=1.3')
-      .from('.hero__photo', { yPercent: 30, opacity: 0, duration: 1.3 }, '-=1.2')
+      .from('.hv-ring', { scale: .6, opacity: 0, duration: 1.4, stagger: .1 }, '-=1.3')
+      .from('.photo', { yPercent: 30, opacity: 0, duration: 1.3 }, '-=1.3')
+      .from('.zdog', { scale: .7, opacity: 0, duration: 1.4 }, '-=1.1')
+      .from('.orb', { opacity: 0, duration: .8, stagger: .06, clearProps: 'opacity' }, '-=1')
+      .from('.spin-badge', { scale: 0, rotate: -180, duration: 1.2, ease: 'back.out(1.7)' }, '-=.9')
       .from('.script text', { opacity: 0, x: -40, duration: 1.2 }, '-=1')
       .from('.float-chip', { scale: 0, opacity: 0, duration: .9, stagger: .15, ease: 'back.out(2)' }, '-=.8')
       .from('.nav', { yPercent: -100, opacity: 0, duration: 1 }, '-=1.4')

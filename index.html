@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amal Chandran — UI/UX Designer, Kerala</title>
+<meta name="description" content="Amal Chandran is an independent UI/UX designer and developer based in Kerala, India, crafting web, mobile and brand experiences.">
+<meta name="theme-color" content="#FFE6D9">
+<meta property="og:title" content="Amal Chandran — UI/UX Designer">
+<meta property="og:description" content="Designing digital experiences that make a difference.">
+<meta property="og:image" content="/assets/amal.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23FFB53D'/><text x='50' y='68' font-size='54' text-anchor='middle' font-family='Arial' font-weight='700'>a</text></svg>">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/amal.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Intro loader -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__count"><span>0</span>%</div>
+  <div class="loader__word">Designing<span class="dots">…</span></div>
+</div>
+
+<div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+<header class="nav">
+  <a href="#top" class="logo" aria-label="Amal Chandran, home">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></g></svg>
+    amal
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#top">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#blog">Blog</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="nav__right">
+    <div class="swatches" role="group" aria-label="Pick an accent colour">
+      <button class="swatch is-active" data-accent="#FFB53D" data-soft="#FFE6D9" style="--c:#FFB53D" aria-label="Sunflower"></button>
+      <button class="swatch" data-accent="#C6F432" data-soft="#EEF6DA" style="--c:#C6F432" aria-label="Lime"></button>
+      <button class="swatch" data-accent="#A78BFA" data-soft="#ECE6FF" style="--c:#A78BFA" aria-label="Lavender"></button>
+      <button class="swatch" data-accent="#FF7A59" data-soft="#FFE1D8" style="--c:#FF7A59" aria-label="Coral"></button>
+    </div>
+    <a href="#contact" class="btn btn--dark magnetic">Let's Talk <i class="arr">↗</i></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero soft" id="top">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="hero__hello reveal-up">Hello, I'm</p>
+      <h1 class="hero__name">
+        <span class="line"><span class="word"><span class="mark">A</span>mal</span></span>
+        <span class="line"><span class="word">Chandran</span></span>
+      </h1>
+      <p class="hero__role reveal-up">UI/UX Designer <span class="pipe">|</span> Based in India</p>
+      <p class="hero__loc reveal-up">Based in Kerala, India</p>
+      <div class="hero__cta reveal-up">
+        <a href="#contact" class="btn btn--dark magnetic">Let's Talk <i class="arr">↗</i></a>
+        <a href="#work" class="btn btn--line magnetic">My Work <i class="arr">↗</i></a>
+      </div>
+      <div class="socials reveal-up">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        <a href="https://www.behance.net/" target="_blank" rel="noopener" aria-label="Behance">Bē</a>
+        <a href="https://dribbble.com/" target="_blank" rel="noopener" aria-label="Dribbble">●</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+      </div>
+    </div>
+
+    <div class="hero__visual" data-depth>
+      <svg class="blob" viewBox="0 0 600 600" aria-hidden="true"><path id="blobPath" fill="var(--accent)" d=""/></svg>
+      <svg class="script" viewBox="0 0 600 600" aria-hidden="true">
+        <defs><path id="scriptCurve" d="M60,420 C150,300 320,240 560,180"/></defs>
+        <text><textPath href="#scriptCurve" startOffset="0">Amal Chandran</textPath></text>
+      </svg>
+      <img class="hero__photo" src="/assets/amal.png" alt="Portrait of Amal Chandran in a cream overshirt" width="370" height="520">
+      <div class="float-chip chip-1">✦ Open for freelance</div>
+      <div class="float-chip chip-2"><b>18</b> projects shipped</div>
+    </div>
+  </div>
+  <div class="wrap hero__foot">
+    <span>01 / Kerala, IND</span>
+    <span class="hero__clock">Local time · <b id="clock">--:--</b></span>
+    <span>02+ Years · 18 Projects</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-label="Clients">
+  <div class="marquee__track">
+    <span>forma</span><span>✺</span><span>relay/</span><span>✺</span><span>stillroom.</span><span>✺</span><span>paperplane</span><span>✺</span><span>northstar</span><span>✺</span><span>OFFSET™</span><span>✺</span>
+    <span aria-hidden="true">forma</span><span aria-hidden="true">✺</span><span aria-hidden="true">relay/</span><span aria-hidden="true">✺</span><span aria-hidden="true">stillroom.</span><span aria-hidden="true">✺</span><span aria-hidden="true">paperplane</span><span aria-hidden="true">✺</span><span aria-hidden="true">northstar</span><span aria-hidden="true">✺</span><span aria-hidden="true">OFFSET™</span><span aria-hidden="true">✺</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow">Services</p>
+        <h2 class="h2 split"><span class="mark">My</span> Specialties</h2>
+      </div>
+      <p class="lede reveal-up">From the first sketch to the final build, I help teams turn complex ideas into products people enjoy using.</p>
+    </div>
+    <div class="services">
+      <a href="#contact" class="svc tilt" data-cursor="Hire"><span class="svc__ic">▦</span><h3>UI/UX Design</h3><p>Research-led flows and interfaces that feel effortless.</p><i class="arr">↗</i></a>
+      <a href="#contact" class="svc tilt" data-cursor="Hire"><span class="svc__ic">▭</span><h3>Website Design</h3><p>Marketing sites with personality and performance.</p><i class="arr">↗</i></a>
+      <a href="#contact" class="svc tilt" data-cursor="Hire"><span class="svc__ic">▯</span><h3>Mobile App Design</h3><p>Native-feeling iOS and Android experiences.</p><i class="arr">↗</i></a>
+      <a href="mailto:amalchandran2710@gmail.com" class="svc svc--cta tilt" data-cursor="Email">
+        <span class="eyebrow eyebrow--light">Open for projects</span>
+        <div class="svc__cta-bottom"><i class="arr big">↗</i><h3>Have a brief in mind?</h3><p>amalchandran2710@gmail.com</p></div>
+      </a>
+      <a href="#contact" class="svc tilt" data-cursor="Hire"><span class="svc__ic">‹/›</span><h3>Web Development</h3><p>Clean, accessible front-end builds that ship.</p><i class="arr">↗</i></a>
+      <a href="#contact" class="svc tilt" data-cursor="Hire"><span class="svc__ic">✧</span><h3>Brand Identity</h3><p>Logos, type and colour systems with a voice.</p><i class="arr">↗</i></a>
+      <a href="#contact" class="svc tilt" data-cursor="Hire"><span class="svc__ic">⌖</span><h3>Interaction Design</h3><p>Micro-interactions and motion that delight.</p><i class="arr">↗</i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="wrap about__grid">
+    <div class="about__visual" data-depth>
+      <svg class="blob blob--dark" viewBox="0 0 600 600" aria-hidden="true"><path id="blobPath2" fill="#121212" d=""/></svg>
+      <img src="/assets/amal.png" alt="Amal Chandran smiling, hands in pockets" loading="lazy" width="370" height="520">
+      <div class="badge"><b>02+</b><span>Years</span></div>
+    </div>
+    <div class="about__copy">
+      <p class="eyebrow">Hello, I'm</p>
+      <h2 class="h2 split"><span class="mark">A</span>mal Chandran<br>UI/UX Designer</h2>
+      <p class="about__tag reveal-up">Designing digital experiences that make a difference.</p>
+      <p class="muted reveal-up">I'm an independent designer and developer based in Kerala. I work with ambitious teams to make digital products easier to use, more expressive, and ready to ship.</p>
+      <div class="stats">
+        <div><b class="count" data-to="18">0</b><span>Projects completed</span></div>
+        <div><b class="count" data-to="12">0</b><span>Happy clients</span></div>
+        <div><b class="count" data-to="2" data-pad="2" data-suffix="+">0</b><span>Years of experience</span></div>
+      </div>
+      <a href="#resume" class="btn btn--dark magnetic">Download My Resume <i class="arr">↗</i></a>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section class="section grey" id="resume">
+  <div class="wrap resume">
+    <div>
+      <p class="eyebrow">Resume</p>
+      <h2 class="h2 split"><span class="mark">All</span> my details find here…</h2>
+      <div class="tabs" role="tablist" aria-label="Resume sections">
+        <button role="tab" aria-selected="true" data-tab="about">About Me <i class="arr">↗</i></button>
+        <button role="tab" aria-selected="false" data-tab="exp">Experience <i class="arr">↗</i></button>
+        <button role="tab" aria-selected="false" data-tab="edu">Education <i class="arr">↗</i></button>
+        <button role="tab" aria-selected="false" data-tab="skills">Skills <i class="arr">↗</i></button>
+        <button role="tab" aria-selected="false" data-tab="awards">Awards <i class="arr">↗</i></button>
+      </div>
+    </div>
+    <div class="panels">
+      <div class="panel is-active" data-panel="about" role="tabpanel">
+        <h3 class="h3">Based in India</h3>
+        <p class="muted">I work from Kerala and collaborate remotely with teams around the world. My practice spans research, interface design, and front-end development.</p>
+        <dl class="facts">
+          <div><dt>Name</dt><dd>Amal Chandran S</dd></div>
+          <div><dt>Nationality</dt><dd>Indian</dd></div>
+          <div><dt>Location</dt><dd>Kerala, India</dd></div>
+          <div><dt>Email</dt><dd>amalchandran2710@gmail.com</dd></div>
+          <div><dt>Experience</dt><dd>02+ years</dd></div>
+          <div><dt>Availability</dt><dd><span class="live-dot"></span>Open for freelance</dd></div>
+          <div><dt>Languages</dt><dd>English, Malayalam</dd></div>
+        </dl>
+      </div>
+      <div class="panel" data-panel="exp" role="tabpanel">
+        <h3 class="h3">Experience</h3>
+        <ul class="timeline">
+          <li><span>2024 — Now</span><div><b>Independent UI/UX Designer</b><p>Product design and front-end builds for startups and studios.</p></div></li>
+          <li><span>2023 — 2024</span><div><b>UI/UX Designer</b><p>Web and mobile interfaces, design systems and prototypes.</p></div></li>
+        </ul>
+      </div>
+      <div class="panel" data-panel="edu" role="tabpanel">
+        <h3 class="h3">Education</h3>
+        <ul class="timeline">
+          <li><span>Certification</span><div><b>UI/UX Design</b><p>User research, interaction design and prototyping.</p></div></li>
+          <li><span>Degree</span><div><b>Bachelor's degree</b><p>Kerala, India.</p></div></li>
+        </ul>
+      </div>
+      <div class="panel" data-panel="skills" role="tabpanel">
+        <h3 class="h3">Skills & tools</h3>
+        <div class="pills"><span>Figma</span><span>Prototyping</span><span>User research</span><span>Design systems</span><span>HTML / CSS / JS</span><span>React</span><span>Webflow</span><span>Motion design</span><span>Adobe CC</span><span>Branding</span></div>
+      </div>
+      <div class="panel" data-panel="awards" role="tabpanel">
+        <h3 class="h3">Recognition</h3>
+        <ul class="timeline">
+          <li><span>2026</span><div><b>Featured work</b><p>Projects showcased on Behance and Dribbble.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="section soft" id="work">
+  <div class="wrap">
+    <p class="eyebrow center">Portfolio</p>
+    <h2 class="h2 center split">My Recent Work</h2>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="is-active" data-filter="all">All</button>
+      <button data-filter="mobile">Mobile</button>
+      <button data-filter="web">Web</button>
+    </div>
+    <div class="work">
+      <a href="#contact" class="proj" data-cat="mobile" data-cursor="View">
+        <div class="proj__img"><img src="/assets/forma.jpg" alt="Forma Finance mobile banking app screens on two phones" loading="lazy"></div>
+        <div class="proj__meta"><div><span class="tag">Fintech / Mobile app</span><h3>Forma Finance</h3></div><i class="arr">↗</i></div>
+      </a>
+      <a href="#contact" class="proj" data-cat="web" data-cursor="View">
+        <div class="proj__img"><img src="/assets/relay.jpg" alt="Relay Analytics dark SaaS dashboard with lime charts" loading="lazy"></div>
+        <div class="proj__meta"><div><span class="tag">SaaS / Web dashboard</span><h3>Relay Analytics</h3></div><i class="arr">↗</i></div>
+      </a>
+    </div>
+    <a href="#contact" class="btn btn--dark btn--block">View All Projects <i class="arr">↗</i></a>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" id="process">
+  <div class="wrap">
+    <p class="eyebrow">Process</p>
+    <h2 class="h2 split">How we'll <span class="mark">work</span></h2>
+    <ol class="process">
+      <li><b>01</b><h3>Say hello</h3><p>A quick call to understand goals, users and constraints.</p></li>
+      <li><b>02</b><h3>Explore</h3><p>Research, flows and early directions to react to.</p></li>
+      <li><b>03</b><h3>Make</h3><p>High-fidelity design, prototypes and polish.</p></li>
+      <li><b>04</b><h3>Launch</h3><p>Developer handoff or a build, then support.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials">
+  <div class="wrap testi">
+    <div>
+      <p class="eyebrow">Testimonials</p>
+      <h2 class="h2 split">Client Feedback</h2>
+      <div class="testi__nav">
+        <button class="round" data-dir="-1" aria-label="Previous testimonial">←</button>
+        <span class="testi__count"><b>1</b> of 3</span>
+        <button class="round" data-dir="1" aria-label="Next testimonial">→</button>
+      </div>
+    </div>
+    <div class="quotes">
+      <figure class="quote tilt"><span class="qm">“</span><blockquote>Amal made the complicated parts feel simple, without losing what made our product different.</blockquote><figcaption><b>Meera Thomas</b><span>Product Lead, Forma</span></figcaption></figure>
+      <figure class="quote tilt"><span class="qm">“</span><blockquote>He found the right balance between exploring ideas and getting things built. The handoff was genuinely a pleasure.</blockquote><figcaption><b>Daniel Park</b><span>Co-founder, Relay</span></figcaption></figure>
+      <figure class="quote tilt"><span class="qm">“</span><blockquote>From the first workshop, he asked the right questions. The work felt thoughtful, clear, and unmistakably ours.</blockquote><figcaption><b>Aisha Menon</b><span>Founder, Stillroom</span></figcaption></figure>
+    </div>
+  </div>
+  <div class="wrap logos">
+    <span>◬ forma</span><span>relay/</span><span>stillroom.</span><span>paperplane</span><span>◉ northstar</span><span>OFFSET™</span>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="section" id="blog">
+  <div class="wrap">
+    <p class="eyebrow center">Blog</p>
+    <h2 class="h2 center split">My Blog Posts</h2>
+    <div class="blog">
+      <a href="#blog" class="post" data-cursor="Read"><div class="post__img"><img src="/assets/blog1.jpg" alt="Orange glass sphere on beige blocks" loading="lazy"></div><div class="post__meta"><span class="tag">Design</span><span>May 18, 2026</span></div><h3>The case for quieter interfaces <i class="arr">↗</i></h3></a>
+      <a href="#blog" class="post" data-cursor="Read"><div class="post__img"><img src="/assets/blog2.jpg" alt="Laptop and sketchbook on a dark desk" loading="lazy"></div><div class="post__meta"><span class="tag">Development</span><span>Apr 29, 2026</span></div><h3>What building taught me about design <i class="arr">↗</i></h3></a>
+      <a href="#blog" class="post" data-cursor="Read"><div class="post__img"><img src="/assets/blog3.jpg" alt="Headphones and paper swatches on purple" loading="lazy"></div><div class="post__meta"><span class="tag">Systems</span><span>Mar 13, 2026</span></div><h3>Design tokens that grow with you <i class="arr">↗</i></h3></a>
+      <a href="#blog" class="post" data-cursor="Read"><div class="post__img"><img src="/assets/blog4.jpg" alt="Orange notebook and sketches in sunlight" loading="lazy"></div><div class="post__meta"><span class="tag">Process</span><span>Feb 24, 2026</span></div><h3>Before the first pixel <i class="arr">↗</i></h3></a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="head-row">
+      <div><p class="eyebrow">Pricing</p><h2 class="h2 split">Stay Chill and<br>Pick Your Plan</h2></div>
+      <a href="#contact" class="btn btn--dark magnetic">Contact for Custom Project <i class="arr">↗</i></a>
+    </div>
+    <div class="plans">
+      <div class="plan tilt"><h3>Basic</h3><b class="price">$250</b><span class="hrs">Up to 12 hours</span><ul><li>UX audit or landing page</li><li>One revision round</li><li>Handoff-ready design</li></ul><a href="#contact" class="btn btn--line btn--block">Choose Basic</a></div>
+      <div class="plan plan--hot tilt"><span class="pop">Most popular</span><h3>Standard</h3><b class="price">$500</b><span class="hrs">Up to 28 hours</span><ul><li>Multi-page site or core app flow</li><li>Two revision rounds</li><li>Interactive prototype</li></ul><a href="#contact" class="btn btn--dark btn--block">Choose Standard</a></div>
+      <div class="plan tilt"><h3>Premium</h3><b class="price">$850</b><span class="hrs">Up to 55 hours</span><ul><li>End-to-end design</li><li>Design system starter kit</li><li>Build support and handoff</li></ul><a href="#contact" class="btn btn--line btn--block">Choose Premium</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- CONTACT / FOOTER -->
+<footer class="footer" id="contact">
+  <div class="wrap contact">
+    <div>
+      <p class="eyebrow eyebrow--light">Contact</p>
+      <h2 class="h2 split">Let's Work Together</h2>
+      <div class="socials socials--dark">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        <a href="https://www.behance.net/" target="_blank" rel="noopener" aria-label="Behance">Bē</a>
+        <a href="https://dribbble.com/" target="_blank" rel="noopener" aria-label="Dribbble">●</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+      </div>
+    </div>
+    <div class="contact__card tilt">
+      <i class="arr acc">↗</i>
+      <h3>Looking for a creative designer?</h3>
+      <div class="copy-row"><a href="mailto:amalchandran2710@gmail.com">amalchandran2710@gmail.com</a><button class="copy" data-copy="amalchandran2710@gmail.com">Copy</button></div>
+    </div>
+    <div class="contact__card tilt">
+      <i class="arr acc">↗</i>
+      <h3>Want to know more about my work?</h3>
+      <a href="tel:+918129004932">+91-8129004932</a>
+    </div>
+  </div>
+  <div class="bigname" aria-hidden="true"><span>AMAL CHANDRAN</span></div>
+  <div class="wrap footer__bar">
+    <span>© 2026 Amal Chandran</span>
+    <button class="replay">↻ Replay the intro</button>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="/vendor/gsap.min.js"></script>
+<script src="/vendor/ScrollTrigger.min.js"></script>
+<script src="/vendor/lenis.min.js"></script>
+<script src="/vendor/vanilla-tilt.min.js"></script>
+<script src="/main.js"></script>
+</body>
+</html>
